@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030711">
+  <title>Tab Organizer</title>
+  <link rel="icon" href="assets/orbit.svg">
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/orbit.svg" width="34" height="34" alt="">
+        <strong>Tab Organizer</strong>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="agent-access" class="button">Agent access</button>
+        <button type="button" id="export" class="button">Export JSON</button>
+      </div>
+    </header>
+
+    <section class="overview" aria-labelledby="overview-title">
+      <div class="overview-copy">
+        <h1 id="overview-title">Your Chrome windows</h1>
+        <p>Review open tabs, pick up a saved window, or clear out tabs you haven’t visited lately.</p>
+      </div>
+      <div class="metrics" aria-label="Open tab totals">
+        <div class="metric"><span>Open windows</span><strong id="window-count">—</strong></div>
+        <div class="metric"><span>Open tabs</span><strong id="tab-count">—</strong></div>
+        <button type="button" class="metric metric-link" data-view="inactive">
+          <span>Inactive for 7+ days <span aria-hidden="true" class="metric-arrow">↗</span></span>
+          <strong id="inactive-count">—</strong>
+        </button>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <div class="toolbar">
+        <nav aria-label="Dashboard views" class="view-nav">
+          <button type="button" data-view="windows" aria-pressed="true">Windows</button>
+          <button type="button" data-view="inactive" aria-pressed="false">Inactive tabs</button>
+          <button type="button" data-view="saved" aria-pressed="false">Saved</button>
+        </nav>
+        <div class="filters">
+          <label class="search">
+            <span class="sr-only">Search dashboard</span>
+            <span aria-hidden="true" class="search-icon"></span>
+            <input id="search" type="search" placeholder="Search tabs or windows" autocomplete="off">
+          </label>
+          <label id="filter-control" class="select-control">
+            <span class="sr-only">Filter tabs</span>
+            <select id="filter">
+              <option value="all">All tabs</option>
+              <option value="duplicate">Duplicates</option>
+              <option value="similar">Similar tabs</option>
+              <option value="discarded">Discarded tabs</option>
+            </select>
+          </label>
+          <label id="sort-control" class="select-control">
+            <span class="sr-only">Sort tabs</span>
+            <select id="sort">
+              <option value="recent">Last active</option>
+              <option value="oldest">Oldest activity</option>
+              <option value="opened">Last opened</option>
+              <option value="seen">First seen</option>
+              <option value="visits">Most visits</option>
+              <option value="loads">Most loads</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <p id="action-status" class="action-status" role="status" hidden></p>
+      <p id="notice" class="notice" role="status">Reading open windows…</p>
+      <div id="content"></div>
+    </div>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <h2 id="editor-title"></h2>
+      <p id="editor-context" class="dialog-context"></p>
+      <label id="editor-label" for="editor-text"></label>
+      <input id="editor-text" type="text" maxlength="80" aria-describedby="editor-help">
+      <textarea id="editor-note" rows="7" maxlength="12000" aria-label="Window note" aria-describedby="editor-help" hidden></textarea>
+      <p id="editor-help" class="dialog-help"></p>
+      <p id="editor-error" role="alert" class="error" hidden></p>
+      <div class="dialog-actions">
+        <button id="editor-cancel" type="button" class="button">Cancel</button>
+        <button id="editor-submit" type="submit" class="button primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="agent-dialog" aria-labelledby="agent-title">
+    <h2 id="agent-title">Local agent access</h2>
+    <p class="dialog-context">Keep a JSON file on this Mac up to date with open tabs, saved windows, and notes. Point your agent at the file.</p>
+    <p id="agent-status" role="status"></p>
+    <code id="agent-path" class="agent-path" hidden></code>
+    <div class="dialog-actions">
+      <button id="agent-stop" type="button" class="button danger" hidden>Stop sharing</button>
+      <button id="agent-start" type="button" class="button primary">Enable live access</button>
+      <button id="agent-done" type="button" class="button">Done</button>
+    </div>
+  </dialog>
+</body>
+</html>

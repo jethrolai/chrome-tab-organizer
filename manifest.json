@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Organizer",
+  "version": "0.5.0",
+  "description": "Review open and inactive tabs, save windows, and keep window notes locally.",
+  "minimum_chrome_version": "121",
+  "incognito": "not_allowed",
+  "permissions": ["tabs", "storage", "webNavigation"],
+  "optional_permissions": ["nativeMessaging"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open Tab Organizer"
+  }
+}
